@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Until fevio is on PyPI, install it from its repo.
+      - run: pip install "fevio @ git+https://github.com/fevio/fevio-python"
+      - run: pip install -e ".[test]"
+      - run: python -m pytest -q

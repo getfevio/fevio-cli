@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fevio-cli"
+version = "0.1.0"
+description = "Command-line lookups for the Fevio company data API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = ["fevio>=0.1"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+fevio = "fevio_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fevio_cli"]
