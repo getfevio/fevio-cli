@@ -9,6 +9,6 @@ jobs:
         with:
           python-version: "3.12"
       # Until fevio is on PyPI, install it from its repo.
-      - run: pip install "fevio @ git+https://github.com/fevio/fevio-python"
+      - run: pip install "fevio @ git+https://github.com/getfevio/fevio-python"
       - run: pip install -e ".[test]"
       - run: python -m pytest -q
